@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-prometheus
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mock-prometheus
+  template:
+    metadata:
+      labels:
+        app: mock-prometheus
+    spec:
+      containers:
+      - name: mock-prometheus
+        image: prom/prometheus:v2.30.1
+        ports:
+        - containerPort: 9090
